@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CircularLoop - Select Your Role">
+    <title>CircularLoop - Select Role</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        .role-selection-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f0fdf4 0%, #dbeafe 100%);
+            padding: var(--spacing-xl);
+        }
+
+        .role-selection-box {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .brand-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .brand-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .brand-title {
+            font-size: var(--font-size-3xl);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .selection-title {
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .selection-subtitle {
+            font-size: var(--font-size-base);
+            color: var(--color-text-secondary);
+        }
+
+        .role-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-2xl);
+        }
+
+        .role-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-2xl);
+            box-shadow: var(--shadow-lg);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            border: 3px solid transparent;
+            text-align: center;
+        }
+
+        .role-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--color-primary);
+        }
+
+        .role-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto var(--spacing-lg);
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .role-icon.generator {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        .role-icon.buyer {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        }
+
+        .role-title {
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .role-description {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .role-features {
+            list-style: none;
+            padding: 0;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .role-features li {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            padding: var(--spacing-xs) 0;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .role-features li::before {
+            content: '✓';
+            color: var(--color-primary);
+            font-weight: 700;
+            font-size: var(--font-size-lg);
+        }
+
+        @media (max-width: 768px) {
+            .role-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .role-selection-container {
+                padding: var(--spacing-md);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="role-selection-container">
+        <div class="role-selection-box fade-in">
+            <!-- Header -->
+            <div class="header-section">
+                <div class="brand-logo">
+                    <div class="brand-icon">♻️</div>
+                    <h1 class="brand-title">CircularLoop</h1>
+                </div>
+                <h2 class="selection-title">Welcome! Select Your Role</h2>
+                <p class="selection-subtitle">Choose how you want to participate in the circular economy</p>
+            </div>
+
+            <!-- Role Cards -->
+            <div class="role-cards">
+                <!-- Waste Generator Card -->
+                <div class="role-card" onclick="selectRole('generator')">
+                    <div class="role-icon generator">📦</div>
+                    <h3 class="role-title">Waste Generator</h3>
+                    <p class="role-description">
+                        I have waste materials to sell and want to turn waste into revenue
+                    </p>
+                    <ul class="role-features">
+                        <li>Post waste listings</li>
+                        <li>Connect with buyers</li>
+                        <li>Track earnings</li>
+                        <li>Monitor sustainability impact</li>
+                    </ul>
+                    <button class="btn btn-primary btn-full">
+                        Continue as Generator
+                    </button>
+                </div>
+
+                <!-- Buyer Card -->
+                <div class="role-card" onclick="selectRole('buyer')">
+                    <div class="role-icon buyer">🏭</div>
+                    <h3 class="role-title">Buyer / Recycler</h3>
+                    <p class="role-description">
+                        I want to purchase waste materials for recycling or manufacturing
+                    </p>
+                    <ul class="role-features">
+                        <li>Browse marketplace listings</li>
+                        <li>Filter by material & quality</li>
+                        <li>Schedule pickups</li>
+                        <li>Save vs virgin materials</li>
+                    </ul>
+                    <button class="btn btn-secondary btn-full">
+                        Continue as Buyer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function selectRole(role) {
+            // Get or create user session
+            const userEmail = localStorage.getItem('circularloop_user_email') || 'user@example.com';
+
+            // Create user object
+            const user = {
+                id: Date.now(),
+                email: userEmail,
+                role: role,
+                name: role === 'generator' ? 'Waste Generator User' : 'Buyer User',
+                createdAt: new Date().toISOString()
+            };
+
+            // Save to localStorage
+            localStorage.setItem('circularloop_current_user', JSON.stringify(user));
+
+            // Initialize shared state if not exists
+            initializeSharedState(user);
+
+            // Redirect to appropriate dashboard
+            if (role === 'generator') {
+                window.location.href = 'dashboard.html';
+            } else {
+                window.location.href = 'buyer-dashboard.html';
+            }
+        }
+
+        function initializeSharedState(user) {
+            // Check if shared state exists
+            let sharedState = localStorage.getItem('circularloop_shared_state');
+
+            if (!sharedState) {
+                // Create initial shared state
+                sharedState = {
+                    users: [user],
+                    listings: [],
+                    transactions: [],
+                    notifications: [],
+                    counterOffers: [],
+                    lastUpdated: new Date().toISOString()
+                };
+
+                localStorage.setItem('circularloop_shared_state', JSON.stringify(sharedState));
+            } else {
+                // Add user to existing state if not already there
+                const state = JSON.parse(sharedState);
+                const userExists = state.users.find(u => u.email === user.email);
+
+                if (!userExists) {
+                    state.users.push(user);
+                    localStorage.setItem('circularloop_shared_state', JSON.stringify(state));
+                }
+            }
+        }
+
+        // Check if user is already logged in
+        window.addEventListener('DOMContentLoaded', () => {
+            const currentUser = localStorage.getItem('circularloop_current_user');
+
+            if (currentUser) {
+                const user = JSON.parse(currentUser);
+                // User already selected role, redirect
+                if (user.role === 'generator') {
+                    window.location.href = 'dashboard.html';
+                } else if (user.role === 'buyer') {
+                    window.location.href = 'buyer-dashboard.html';
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

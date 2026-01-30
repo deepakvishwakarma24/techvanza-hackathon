@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CircularLoop Buyer Dashboard - Discover and purchase waste materials">
+    <title>CircularLoop - Buyer Dashboard</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* Buyer Dashboard Specific Styles */
+        .filter-sidebar {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 80px;
+        }
+
+        .filter-section {
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-lg);
+            border-bottom: 1px solid var(--color-border-light);
+        }
+
+        .filter-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .filter-title {
+            font-size: var(--font-size-sm);
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: var(--spacing-md);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .filter-checkbox {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-xs) 0;
+            cursor: pointer;
+        }
+
+        .filter-checkbox input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .filter-checkbox label {
+            cursor: pointer;
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+
+        .marketplace-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: var(--spacing-xl);
+        }
+
+        .marketplace-listings {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .marketplace-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-base);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .marketplace-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--color-primary);
+        }
+
+        .marketplace-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .marketplace-card-material {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .marketplace-card-icon {
+            font-size: 2rem;
+        }
+
+        .marketplace-card-title {
+            font-size: var(--font-size-lg);
+            font-weight: 700;
+            color: var(--color-text-primary);
+        }
+
+        .marketplace-card-meta {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xs);
+            margin-bottom: var(--spacing-md);
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+
+        .marketplace-card-price {
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .marketplace-card-footer {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-md);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: var(--radius-xl);
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-header {
+            padding: var(--spacing-xl);
+            border-bottom: 1px solid var(--color-border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+            color: var(--color-text-primary);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: var(--font-size-2xl);
+            cursor: pointer;
+            color: var(--color-text-tertiary);
+            padding: 0;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-md);
+            transition: all var(--transition-base);
+        }
+
+        .modal-close:hover {
+            background: var(--color-bg-tertiary);
+            color: var(--color-text-primary);
+        }
+
+        .modal-body {
+            padding: var(--spacing-xl);
+        }
+
+        .modal-footer {
+            padding: var(--spacing-xl);
+            border-top: 1px solid var(--color-border-light);
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: flex-end;
+        }
+
+        .detail-section {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .detail-section-title {
+            font-size: var(--font-size-lg);
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-md);
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xs);
+        }
+
+        .detail-label {
+            font-size: var(--font-size-xs);
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .detail-value {
+            font-size: var(--font-size-base);
+            color: var(--color-text-primary);
+            font-weight: 500;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: var(--spacing-xl);
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--color-border);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: var(--spacing-lg);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -28px;
+            top: 4px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--color-bg-secondary);
+            border: 3px solid var(--color-border);
+        }
+
+        .timeline-item.completed::before {
+            background: var(--color-primary);
+            border-color: var(--color-primary);
+        }
+
+        .timeline-title {
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            color: var(--color-text-primary);
+        }
+
+        .timeline-time {
+            font-size: var(--font-size-xs);
+            color: var(--color-text-tertiary);
+        }
+
+        @media (max-width: 1024px) {
+            .marketplace-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-sidebar {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .marketplace-listings {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="container">
+                <div class="header-content">
+                    <a href="buyer-dashboard.html" class="brand">
+                        <div class="brand-icon">♻️</div>
+                        <span class="brand-name">CircularLoop</span>
+                    </a>
+
+                    <div class="user-menu">
+                        <span class="badge badge-info" style="margin-right: 1rem;">Buyer</span>
+                        <button class="btn btn-outline btn-sm" onclick="logout()">
+                            Logout
+                        </button>
+                        <div class="user-avatar">BY</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <div class="container">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1 class="page-title">Buyer Dashboard</h1>
+                    <p class="page-subtitle">Discover and purchase waste materials for recycling</p>
+                </div>
+
+                <!-- Summary Cards -->
+                <section class="section">
+                    <div class="grid grid-cols-1 grid-cols-md-2 grid-cols-lg-4 gap-md" id="buyerSummaryCards">
+                        <!-- Cards will be populated by JavaScript -->
+                    </div>
+                </section>
+
+                <!-- Marketplace -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Marketplace Listings</h2>
+                        <span class="badge badge-info" id="listingsCount">0 Available</span>
+                    </div>
+
+                    <div class="marketplace-grid">
+                        <!-- Filter Sidebar -->
+                        <aside class="filter-sidebar">
+                            <div class="filter-section">
+                                <h3 class="filter-title">Material Type</h3>
+                                <div id="materialFilters">
+                                    <!-- Populated by JS -->
+                                </div>
+                            </div>
+
+                            <div class="filter-section">
+                                <h3 class="filter-title">Quality Grade</h3>
+                                <div id="qualityFilters">
+                                    <!-- Populated by JS -->
+                                </div>
+                            </div>
+
+                            <div class="filter-section">
+                                <button class="btn btn-outline btn-sm btn-full" onclick="clearFilters()">
+                                    Clear Filters
+                                </button>
+                            </div>
+                        </aside>
+
+                        <!-- Listings Grid -->
+                        <div id="marketplaceListings" class="marketplace-listings">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Active Purchases -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">My Active Purchases</h2>
+                        <span class="badge badge-success" id="activePurchasesCount">0 Active</span>
+                    </div>
+
+                    <div id="activePurchases">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- Notifications -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Recent Notifications</h2>
+                    </div>
+
+                    <div id="buyerNotifications">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Listing Detail Modal -->
+    <div class="modal-overlay" id="listingDetailModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Listing Details</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+
+            <div class="modal-body" id="modalBody">
+                <!-- Populated by JS -->
+            </div>
+
+            <div class="modal-footer" id="modalFooter">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="shared-state.js"></script>
+    <script src="buyer-app.js"></script>
+</body>
+
+</html>

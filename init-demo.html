@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Initialize Demo Data - CircularLoop</title>
+</head>
+
+<body>
+    <h1>Initializing Demo Data...</h1>
+
+    <script src="shared-state.js"></script>
+    <script>
+        // ============================================
+        // DEMO DATA INITIALIZATION SCRIPT
+        // ============================================
+
+        function initializeMarketplaceDemo() {
+            // Clear existing state
+            localStorage.removeItem('circularloop_shared_state');
+            localStorage.removeItem('circularloop_current_user');
+            localStorage.removeItem('circularloop_user_email');
+
+            // Initialize shared state
+            const state = {
+                users: [
+                    {
+                        id: 1,
+                        email: 'generator@company.com',
+                        role: 'generator',
+                        name: 'ABC Manufacturing',
+                        createdAt: '2026-01-25T00:00:00Z'
+                    },
+                    {
+                        id: 2,
+                        email: 'buyer@recycler.com',
+                        role: 'buyer',
+                        name: 'GreenRecycle Industries',
+                        createdAt: '2026-01-25T00:00:00Z'
+                    }
+                ],
+                listings: [
+                    {
+                        id: 1001,
+                        material: 'Plastic',
+                        quantity: 150,
+                        quality: 'A',
+                        location: 'Mumbai, 400001',
+                        pickupDate: '2026-02-05',
+                        price: 4500,
+                        status: 'Posted',
+                        generatorId: 1,
+                        generatorName: 'ABC Manufacturing',
+                        createdAt: '2026-01-28T10:00:00Z'
+                    },
+                    {
+                        id: 1002,
+                        material: 'Metal',
+                        quantity: 80,
+                        quality: 'B',
+                        location: 'Pune, 411001',
+                        pickupDate: '2026-02-08',
+                        price: 3600,
+                        status: 'Posted',
+                        generatorId: 1,
+                        generatorName: 'ABC Manufacturing',
+                        createdAt: '2026-01-27T14:30:00Z'
+                    },
+                    {
+                        id: 1003,
+                        material: 'Paper',
+                        quantity: 200,
+                        quality: 'A',
+                        location: 'Delhi, 110001',
+                        pickupDate: '2026-02-03',
+                        price: 1920,
+                        status: 'Posted',
+                        generatorId: 1,
+                        generatorName: 'ABC Manufacturing',
+                        createdAt: '2026-01-26T09:15:00Z'
+                    },
+                    {
+                        id: 1004,
+                        material: 'E-waste',
+                        quantity: 50,
+                        quality: 'B',
+                        location: 'Bangalore, 560001',
+                        pickupDate: '2026-02-10',
+                        price: 3000,
+                        status: 'Posted',
+                        generatorId: 1,
+                        generatorName: 'ABC Manufacturing',
+                        createdAt: '2026-01-29T11:00:00Z'
+                    },
+                    {
+                        id: 1005,
+                        material: 'Textile',
+                        quantity: 120,
+                        quality: 'C',
+                        location: 'Chennai, 600001',
+                        pickupDate: '2026-02-07',
+                        price: 1440,
+                        status: 'Posted',
+                        generatorId: 1,
+                        generatorName: 'ABC Manufacturing',
+                        createdAt: '2026-01-28T16:45:00Z'
+                    }
+                ],
+                transactions: [
+                    {
+                        id: 2001,
+                        listingId: 999,
+                        date: '2026-01-20',
+                        material: 'E-waste',
+                        quantity: 50,
+                        buyer: 'TechCycle Solutions',
+                        seller: 'ABC Manufacturing',
+                        amount: 3600,
+                        status: 'Paid'
+                    },
+                    {
+                        id: 2002,
+                        listingId: 998,
+                        date: '2026-01-15',
+                        material: 'Textile',
+                        quantity: 120,
+                        buyer: 'FabricLoop Co.',
+                        seller: 'ABC Manufacturing',
+                        amount: 2160,
+                        status: 'Paid'
+                    }
+                ],
+                notifications: [],
+                counterOffers: [],
+                lastUpdated: new Date().toISOString()
+            };
+
+            localStorage.setItem('circularloop_shared_state', JSON.stringify(state));
+
+            console.log('✅ Demo data initialized successfully!');
+            alert('Demo data initialized! Please login to continue.');
+            window.location.href = 'index.html';
+        }
+
+        // Run initialization
+        initializeMarketplaceDemo();
+    </script>
+</body>
+
+</html>

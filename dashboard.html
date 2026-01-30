@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="CircularLoop Dashboard - Manage your waste listings and track sustainability impact">
+    <title>CircularLoop - Dashboard</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* Dashboard Specific Styles */
+        .dashboard-layout {
+            min-height: 100vh;
+            background: var(--color-bg-secondary);
+        }
+
+        .dashboard-header {
+            background: white;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-lg) 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            text-decoration: none;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--font-size-xl);
+        }
+
+        .brand-name {
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-full);
+            background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-secondary-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .dashboard-main {
+            padding: var(--spacing-xl) 0;
+        }
+
+        .page-header {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .page-title {
+            font-size: var(--font-size-3xl);
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .page-subtitle {
+            font-size: var(--font-size-base);
+            color: var(--color-text-secondary);
+        }
+
+        .section {
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .section-title {
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            color: var(--color-text-primary);
+        }
+
+        .listing-item {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-md);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-base);
+        }
+
+        .listing-item:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .listing-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .listing-title {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            color: var(--color-text-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .listing-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-md);
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+
+        .listing-meta-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .listing-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: var(--spacing-md);
+            padding-top: var(--spacing-md);
+            border-top: 1px solid var(--color-border-light);
+        }
+
+        .price-tag {
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .material-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--font-size-2xl);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .icon-plastic {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+        }
+
+        .icon-metal {
+            background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%);
+        }
+
+        .icon-paper {
+            background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 100%);
+        }
+
+        .icon-textile {
+            background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+        }
+
+        .icon-ewaste {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: var(--spacing-2xl);
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: var(--spacing-md);
+            opacity: 0.3;
+        }
+
+        .empty-state-text {
+            color: var(--color-text-secondary);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .quality-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            padding: 0.25rem 0.5rem;
+            border-radius: var(--radius-sm);
+            font-size: var(--font-size-xs);
+            font-weight: 600;
+        }
+
+        .quality-a {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--color-success);
+        }
+
+        .quality-b {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--color-warning);
+        }
+
+        .quality-c {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--color-error);
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                padding: var(--spacing-md) 0;
+            }
+
+            .brand-name {
+                font-size: var(--font-size-lg);
+            }
+
+            .page-title {
+                font-size: var(--font-size-2xl);
+            }
+
+            .listing-header {
+                flex-direction: column;
+                gap: var(--spacing-sm);
+            }
+
+            .listing-footer {
+                flex-direction: column;
+                gap: var(--spacing-md);
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="container">
+                <div class="header-content">
+                    <a href="dashboard.html" class="brand">
+                        <div class="brand-icon">♻️</div>
+                        <span class="brand-name">CircularLoop</span>
+                    </a>
+
+                    <div class="user-menu">
+                        <span class="badge badge-success" style="margin-right: 1rem;">Generator</span>
+                        <button class="btn btn-outline btn-sm" onclick="window.location.href='index.html'">
+                            Logout
+                        </button>
+                        <div class="user-avatar">WG</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <div class="container">
+                <!-- Page Header -->
+                <div class="page-header" style="display: flex; justify-content: space-between; align-items: flex-end;">
+                    <div>
+                        <h1 class="page-title">Waste Generator Dashboard</h1>
+                        <p class="page-subtitle">Manage your waste listings and track your sustainability impact</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="generateCertificate()">
+                        📜 Download Impact Certificate
+                    </button>
+                </div>
+
+                <!-- Summary Cards -->
+                <section class="section">
+                    <div class="grid grid-cols-1 grid-cols-md-2 grid-cols-lg-4 gap-md" id="summaryCards">
+                        <!-- Cards will be populated by JavaScript -->
+                    </div>
+                </section>
+
+                <!-- Create Waste Listing -->
+                <section class="section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Create Waste Listing</h2>
+                            <p class="card-subtitle">Post your waste materials for buyers to discover</p>
+                        </div>
+
+                        <form id="wasteListingForm">
+                            <div class="grid grid-cols-1 grid-cols-md-2 gap-md">
+                                <div class="form-group">
+                                    <label class="form-label" for="materialType">Material Type</label>
+                                    <select id="materialType" class="form-select" required>
+                                        <option value="">Select material type</option>
+                                        <option value="Plastic">Plastic</option>
+                                        <option value="Metal">Metal</option>
+                                        <option value="Paper">Paper</option>
+                                        <option value="Textile">Textile</option>
+                                        <option value="E-waste">E-waste</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="quantity">Quantity (kg)</label>
+                                    <input type="number" id="quantity" class="form-input"
+                                        placeholder="Enter quantity in kg" min="1" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="quality">Quality Grade</label>
+                                    <select id="quality" class="form-select" required>
+                                        <option value="">Select quality grade</option>
+                                        <option value="A">Grade A - Excellent</option>
+                                        <option value="B">Grade B - Good</option>
+                                        <option value="C">Grade C - Fair</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="location">Pickup Location</label>
+                                    <input type="text" id="location" class="form-input" placeholder="City or PIN code"
+                                        required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="pickupDate">Pickup Date</label>
+                                    <input type="date" id="pickupDate" class="form-input" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="price">Suggested Fair Price (₹)</label>
+                                    <input type="number" id="price" class="form-input" placeholder="Auto-calculated"
+                                        min="0" step="0.01" required>
+                                    <span class="form-helper">Price will be auto-filled based on material and
+                                        quantity</span>
+                                </div>
+                            </div>
+
+                            <div class="card-footer">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    📋 Post Waste Listing
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Active Listings -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Active Listings</h2>
+                        <span class="badge badge-info" id="activeListingsCount">0 Active</span>
+                    </div>
+
+                    <div id="activeListings">
+                        <!-- Listings will be populated by JavaScript -->
+                    </div>
+                </section>
+
+                <!-- Transaction History -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Transaction History</h2>
+                    </div>
+
+                    <div class="card">
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Material</th>
+                                        <th>Quantity</th>
+                                        <th>Buyer</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="transactionHistory">
+                                    <!-- Transactions will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Notifications -->
+                <section class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Recent Notifications</h2>
+                    </div>
+
+                    <div id="notifications">
+                        <!-- Notifications will be populated by JavaScript -->
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="shared-state.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
